@@ -8,7 +8,7 @@ import { EVENT_OVER, EVENT_WIN, KIND_KNIFE } from './world.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE, SCREEN_WIN } from './render.js';
 
 const START_SECONDS = 5;
-const PLAY_SECONDS = 26;
+const PLAY_SECONDS = 10;
 const KITCHEN_SECONDS = 58;
 const END_LIMIT_SECONDS = 400;
 const SAMPLE = 1 / 30;
