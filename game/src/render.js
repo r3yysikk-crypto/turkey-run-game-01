@@ -310,7 +310,7 @@ function drawHUD(ctx, state, best) {
   ctx.font = 'bold 22px system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(`SCORE ${Math.floor(state.score)}`, 28, 38);
-  ctx.fillText(`BEST ${Math.max(best, Math.floor(state.score))}`, 240, 38);
+  ctx.fillText(`BEST ${Math.floor(Math.max(best, state.score))}`, 240, 38);
   // Lives as hearts.
   for (let i = 0; i < 3; i += 1) {
     const hx = 470 + i * 34;
@@ -333,13 +333,18 @@ function drawHUD(ctx, state, best) {
   rr(ctx, 640, 42, 290 * pct, 10, 5); ctx.fill();
   ctx.fillStyle = '#fff8ec';
   ctx.font = 'bold 13px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('FREEDOM', 785, 40);
-  // Stage label.
+  ctx.textAlign = 'right';
+  ctx.fillText('FREEDOM', 630, 50);
+  // Stage label (dark pill so white text stays readable over clouds).
   ctx.fillStyle = '#fff8ec';
   ctx.font = 'bold 15px system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`— ${STAGES[state.stage].name} —`, 28, 84);
+  const stageLabel = `— ${STAGES[state.stage].name} —`;
+  const labelW = ctx.measureText(stageLabel).width;
+  ctx.fillStyle = 'rgba(43, 29, 18, 0.72)';
+  rr(ctx, 20, 68, labelW + 16, 24, 8); ctx.fill();
+  ctx.fillStyle = '#fff8ec';
+  ctx.fillText(stageLabel, 28, 84);
   // Farmer warning when he is close.
   if (state.farmer.gap < 90 && !state.over && !state.won) {
     const blink = Math.floor(state.time * 6) % 2 === 0;
@@ -378,7 +383,7 @@ function drawTitle(ctx, state, best) {
   if (best > 0) {
     ctx.fillStyle = '#fff8ec';
     ctx.font = '18px system-ui, sans-serif';
-    ctx.fillText(`Best score: ${best}`, VIEW.width / 2, 460);
+    ctx.fillText(`Best score: ${Math.floor(best)}`, VIEW.width / 2, 460);
   }
   ctx.font = '14px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,248,236,0.75)';
@@ -398,7 +403,7 @@ function drawOver(ctx, state, best) {
   ctx.font = 'bold 24px system-ui, sans-serif';
   ctx.fillText(`You ran ${Math.floor(state.distance)} m   •   Score ${Math.floor(state.score)}`, VIEW.width / 2, 268);
   ctx.font = '20px system-ui, sans-serif';
-  ctx.fillText(`Best: ${Math.max(best, Math.floor(state.score))}   •   Best combo: x${state.bestCombo}`, VIEW.width / 2, 300);
+  ctx.fillText(`Best: ${Math.floor(Math.max(best, state.score))}   •   Best combo: x${state.bestCombo}`, VIEW.width / 2, 300);
   const blink = Math.floor(state.time * 2) % 2 === 0;
   if (blink) {
     ctx.fillStyle = '#ffd94d';
@@ -420,7 +425,7 @@ function drawWin(ctx, state, best) {
   ctx.font = 'bold 24px system-ui, sans-serif';
   ctx.fillText(`1000 m in ${state.time.toFixed(1)} s   •   Score ${Math.floor(state.score)}`, VIEW.width / 2, 268);
   ctx.font = '20px system-ui, sans-serif';
-  ctx.fillText(`Best: ${Math.max(best, Math.floor(state.score))}   •   Best combo: x${state.bestCombo}`, VIEW.width / 2, 300);
+  ctx.fillText(`Best: ${Math.floor(Math.max(best, state.score))}   •   Best combo: x${state.bestCombo}`, VIEW.width / 2, 300);
   const blink = Math.floor(state.time * 2) % 2 === 0;
   if (blink) {
     ctx.fillStyle = '#ffd94d';
